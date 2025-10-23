@@ -8,29 +8,29 @@ public class Controller {
                 
             
     private static HashMap<String,Double> map_action(double leftY, double rightY, double leftX, double rightX){
-        double deadzone = 0.1;
+        double deadzone = 0.2;
         HashMap<String, Double> actions = new HashMap<>();
 
         // Forward/backward
         if (leftY > deadzone) {
             actions.put("forward", leftY);
-        } else if (leftY < -deadzone) {
+        }if (leftY < -deadzone) {
             actions.put("backward",leftY);
-        } else{actions.put("none",0.0);}
+        } 
 
         // Left/right
         if (leftX > deadzone) {
             actions.put("right",leftX);
-        } else if (leftX < -deadzone) {
+        } if (leftX < -deadzone) {
             actions.put("left",leftX);
-        } else{actions.put("none", 0.0);}
+        } 
 
 
         if(rightX > deadzone){
             actions.put("turn_right", rightX);
-        }else if(rightX < -deadzone){
+        } if(rightX < -deadzone){
             actions.put("turn_left", rightX);
-        }else{actions.put("none",0.0);}
+        }
 
         return actions;
     }
