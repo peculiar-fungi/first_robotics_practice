@@ -1,50 +1,43 @@
 package frc.robot.subsystems;
 
+import java.util.HashMap;
 import edu.wpi.first.wpilibj.Joystick;
 
 public class Controller {
     private final static Joystick controller = new Joystick(0); // DualSense = joystick 0
                 
             
-    private static String map_action(double leftY, double rightY, double leftX, double rightX){
-        double deadzone = 0.1; // ignore small stick movements
-        String action = "";
+    private static HashMap<String,Double> map_action(double leftY, double rightY, double leftX, double rightX){
+        double deadzone = 0.1;
+        HashMap<String, Double> actions = new HashMap<>();
 
         // Forward/backward
         if (leftY > deadzone) {
-            action += "forward";
+            actions.put("forward", leftY);
         } else if (leftY < -deadzone) {
-            action += "backward";
-        }
+            actions.put("backward",leftY);
+        } else{actions.put("none",0.0);}
 
         // Left/right
         if (leftX > deadzone) {
-            if (!action.isEmpty()) action += "_";
-            action += "right";
+            actions.put("right",leftX);
         } else if (leftX < -deadzone) {
-            if (!action.isEmpty()) action += "_";
-            action += "left";
-        }
+            actions.put("left",leftX);
+        } else{actions.put("none", 0.0);}
 
 
         if(rightX > deadzone){
-            if (!action.isEmpty()) action += "_";
-            action += "turn_right";
+            actions.put("turn_right", rightX);
+        }else if(rightX < -deadzone){
+            actions.put("turn_left", rightX);
+        }else{actions.put("none",0.0);}
 
-        }
-        if(rightX < -deadzone){
-            if (!action.isEmpty()) action += "_";
-            action += "turn_left";
-
-        }
-        if (action.isEmpty()) action = "idle";
-
-        return action;
+        return actions;
     }
     
     
     
-    public static String give_actions(){
+    public static HashMap<String, Double> give_actions(){
         double leftY = -controller.getRawAxis(1); 
         double rightY = -controller.getRawAxis(4);
         double leftX = controller.getRawAxis(0);

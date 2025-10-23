@@ -8,8 +8,8 @@ public class Robot extends TimedRobot {
    
     @Override
     public void simulationPeriodic(){
-      String x = Controller.give_actions();
-      System.out.println(x);
+      
+      System.out.println(Controller.give_actions());
 
     }
 }
